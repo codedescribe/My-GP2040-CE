@@ -14,6 +14,7 @@ using namespace std;
 
 /*
 	Gamepad button mapping table:
+	不同平台按键映射表
 
 	+--------+--------+---------+----------+----------+--------+
 	| GP2040 | XInput | Switch  | PS3      | DInput   | Arcade |
@@ -57,7 +58,7 @@ using namespace std;
 #define GAMEPAD_MASK_A3    (1U << 14)
 #define GAMEPAD_MASK_A4    (1U << 15)
 
-// For detecting dpad as buttons
+// 方向键
 
 #define GAMEPAD_MASK_DU    (1UL << 16)
 #define GAMEPAD_MASK_DD    (1UL << 17)
@@ -66,6 +67,7 @@ using namespace std;
 
 // extra buttons (no particular host expectation for these, unlike 0..13 above
 // which have predetermined functions for consoles or whatever)
+// 额外按钮
 
 #define GAMEPAD_MASK_E1    (1UL << 20)
 #define GAMEPAD_MASK_E2    (1UL << 21)

@@ -44,12 +44,19 @@
 
 // USB Input Class Drivers
 #include "drivermanager.h"
+// uart初始化
+#include "UARTTransmit.h"
+#include "UARTForward.h"
 
 static const uint32_t REBOOT_HOTKEY_ACTIVATION_TIME_MS = 50;
 static const uint32_t REBOOT_HOTKEY_HOLD_TIME_MS = 4000;
 
 const static uint32_t rebootDelayMs = 500;
 static absolute_time_t rebootDelayTimeout = nil_time;
+
+// 全局对象
+UARTTransmit uart1_transmit(uart1, 4, 5);
+UARTForward uartForward(uart1_transmit);
 
 void GP2040::setup() {
 	Storage::getInstance().init();
@@ -198,6 +205,8 @@ void GP2040::setup() {
 	// register system event handlers
 	EventManager::getInstance().registerEventHandler(GP_EVENT_STORAGE_SAVE, GPEVENT_CALLBACK(this->handleStorageSave(event)));
 	EventManager::getInstance().registerEventHandler(GP_EVENT_RESTART, GPEVENT_CALLBACK(this->handleSystemReboot(event)));
+	// setup 初始化
+	uart1_transmit.begin(115200);
 }
 
 /**
@@ -337,8 +346,9 @@ void GP2040::run() {
 		// Post-Process Add-ons with USB Report Processed Sent
 		addons.PostprocessAddons(processed);
 
-		// Check if we have a pending save
-		checkSaveRebootState();
+		//发送uart
+		uartForward.sendBinary(gamepad->state); // 二进制发送
+		// uartForward.sendText(state); // 或文本调试发送
 	}
 }
 
